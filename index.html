@@ -1,1 +1,375 @@
-PLACEHOLDER_WILL_REPLACE
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gig N Learn with Gigloo 🐯 – Free Kids Games, Poems & Printables</title>
+<meta name="description" content="Free kids learning website with ABC games, math maze, nursery rhymes, printable worksheets and poems. Made for ages 2–8 by Gig N Learn with Gigloo the Tiger!">
+<meta name="keywords" content="free kids learning, nursery rhymes, abc game for kids, math game kids, printable worksheets, toddler activities, gig n learn, gigloo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF6B35;--yellow:#FFD93D;--green:#6BCB77;
+    --blue:#4D96FF;--purple:#C77DFF;--pink:#FF85A1;
+    --red:#FF4757;--teal:#00C2CB;--cream:#FFF9F0;
+    --dark:#2D2D2D;--mid:#555;--forest:#2D4A3E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  nav{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 3px 16px rgba(0,0,0,.1);padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-logo{font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--orange)}
+  .nav-logo span{color:var(--blue)}
+  .nav-links{display:flex;gap:4px;list-style:none;align-items:center}
+  .nav-links a{font-weight:700;font-size:.8rem;color:var(--dark);padding:6px 10px;border-radius:20px;transition:background .2s}
+  .nav-links a:hover{background:var(--yellow);color:var(--dark)}
+  .nav-yt{background:var(--red);color:#fff !important;border-radius:20px;padding:6px 13px;font-weight:700;display:flex;align-items:center;gap:5px;font-size:.8rem;transition:opacity .2s}
+  .nav-yt:hover{opacity:.88 !important;background:var(--red) !important}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+  .hamburger span{width:24px;height:3px;background:var(--dark);border-radius:2px}
+  .mobile-menu{display:none;position:fixed;top:62px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow-y:auto;padding:20px;}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--dark);padding:9px 28px;border-radius:28px;transition:background .2s;width:100%;text-align:center;max-width:300px}
+  .mobile-menu a:hover{background:var(--yellow)}
+  .mobile-menu .mm-yt{background:var(--red);color:#fff}
+  .mobile-menu .mm-divider{width:80%;height:1px;background:#eee;margin:6px 0}
+  .mobile-menu .mm-small{font-size:1.05rem !important;color:var(--mid)}
+  @media(max-width:860px){.nav-links{display:none}.hamburger{display:flex}}
+  .hero{background:linear-gradient(135deg,#1a1a4e 0%,#2e3b8e 25%,#4D96FF 55%,#6BCB77 80%,#FFD93D 100%);padding:70px 20px 60px;text-align:center;position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center;justify-content:center;}
+  .hero::before{content:'🌟 ⭐ ✨ 💫 🌟 ⭐ ✨ 💫 🌟';position:absolute;top:10px;left:0;right:0;font-size:1rem;opacity:.3;letter-spacing:18px;white-space:nowrap}
+  .hero::after{content:'🌸 🌻 🎈 🦋 🌈 🎵 🌺 🎮 🌸 🌻';position:absolute;bottom:6px;left:0;right:0;font-size:1rem;letter-spacing:10px;opacity:.35;white-space:nowrap}
+  .hero-inner{position:relative;z-index:2;max-width:680px;margin:0 auto}
+  .gigloo-mascot{font-size:5.5rem;margin-bottom:12px;display:block;animation:bounce-hero 3s ease-in-out infinite}
+  @keyframes bounce-hero{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+  .hero h1{font-family:'Fredoka One',cursive;font-size:clamp(2rem,6vw,3.6rem);color:#fff;text-shadow:3px 4px 12px rgba(0,0,0,.25);line-height:1.15;margin-bottom:12px}
+  .hero-sub{font-size:1.05rem;font-weight:700;color:rgba(255,255,255,.88);margin-bottom:32px}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .hero-btn{display:inline-flex;align-items:center;gap:9px;font-family:'Fredoka One',cursive;font-size:1.1rem;padding:14px 30px;border-radius:50px;box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .15s,box-shadow .15s}
+  .hero-btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.15)}
+  .hero-btn.primary{background:var(--yellow);color:var(--dark)}
+  .hero-btn.secondary{background:#fff;color:var(--orange)}
+  .hero-btn.yt{background:var(--red);color:#fff}
+  .stat-bar{background:#fff;border-bottom:3px solid var(--yellow);padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .stat-item{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.88rem;color:var(--dark);padding:0 16px;border-right:2px solid #eee}
+  .stat-item:last-child{border-right:none}
+  .stat-num{font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--orange)}
+  .section{padding:56px 20px}
+  .container{max-width:1000px;margin:0 auto}
+  .section-header{text-align:center;margin-bottom:36px}
+  .section-tag{display:inline-block;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+  .section-title{font-family:'Fredoka One',cursive;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--dark);line-height:1.2}
+  .section-sub{color:var(--mid);font-weight:600;font-size:.95rem;margin-top:8px}
+  .games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+  .game-card{background:#fff;border-radius:24px;padding:28px 20px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.08);border-top:5px solid var(--bc,var(--orange));transition:transform .2s,box-shadow .2s;display:block;color:var(--dark)}
+  .game-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+  .game-card .gc-icon{font-size:3rem;margin-bottom:14px;display:block}
+  .game-card h3{font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:8px}
+  .game-card p{font-size:.85rem;color:var(--mid);font-weight:600;line-height:1.5;margin-bottom:14px}
+  .game-badge{display:inline-block;font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:20px;background:var(--bc,var(--orange));color:#fff;opacity:.85}
+  .poems-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+  .poem-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.07);transition:transform .2s,box-shadow .2s;display:block;color:var(--dark)}
+  .poem-card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(0,0,0,.11)}
+  .poem-card-header{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+  .poem-card-body{padding:14px 14px 16px}
+  .poem-card-body h4{font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:4px}
+  .poem-card-body p{font-size:.78rem;color:var(--mid);font-weight:600;line-height:1.4}
+  .poem-tag{display:inline-block;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:10px;margin-top:7px}
+  .see-all-btn{display:block;text-align:center;font-family:'Fredoka One',cursive;font-size:1.1rem;color:#fff;background:var(--orange);padding:14px;border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s;margin-top:24px}
+  .see-all-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.12)}
+  .yt-section{background:linear-gradient(135deg,var(--red),#C0392B);border-radius:28px;padding:44px 28px;text-align:center;box-shadow:0 8px 30px rgba(255,71,87,.3)}
+  .yt-section h2{font-family:'Fredoka One',cursive;font-size:2rem;color:#fff;margin-bottom:10px}
+  .yt-section p{color:rgba(255,255,255,.88);font-weight:700;margin-bottom:28px}
+  .yt-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--red);font-family:'Fredoka One',cursive;font-size:1.3rem;padding:16px 40px;border-radius:50px;box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .15s,box-shadow .15s}
+  .yt-btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.15)}
+  .yt-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  .yt-chip{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);color:#fff;font-weight:700;font-size:.85rem;padding:7px 16px;border-radius:30px}
+  .print-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px}
+  .print-card{background:#fff;border-radius:18px;padding:22px 16px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.07);border-top:4px solid var(--bc,var(--blue));transition:transform .2s;display:block;color:var(--dark)}
+  .print-card:hover{transform:translateY(-4px)}
+  .print-card .pi{font-size:2.2rem;margin-bottom:10px;display:block}
+  .print-card h4{font-family:'Fredoka One',cursive;font-size:.95rem;margin-bottom:5px}
+  .print-card p{font-size:.78rem;color:var(--mid);font-weight:600}
+  .print-card .dl-tag{display:inline-block;margin-top:10px;background:var(--bc,var(--blue));color:#fff;font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:12px}
+  .about-strip{background:var(--forest);border-radius:28px;padding:44px 32px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  @media(max-width:640px){.about-strip{grid-template-columns:1fr;text-align:center}}
+  .about-strip h2{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--yellow);margin-bottom:12px}
+  .about-strip p{color:rgba(255,255,255,.82);font-weight:600;font-size:.95rem;line-height:1.7;margin-bottom:18px}
+  .about-link{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--dark);font-family:'Fredoka One',cursive;font-size:1rem;padding:11px 24px;border-radius:30px;box-shadow:0 4px 0 rgba(0,0,0,.12);transition:transform .15s}
+  .about-link:hover{transform:translateY(-2px)}
+  .as-right{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .as-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px 14px;text-align:center}
+  .as-stat .asn{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--yellow)}
+  .as-stat .asl{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.7);margin-top:4px}
+  footer{background:var(--dark);color:rgba(255,255,255,.75);padding:50px 20px 28px}
+  .footer-inner{max-width:1000px;margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;margin-bottom:36px}
+  @media(max-width:760px){.footer-top{grid-template-columns:1fr 1fr}}
+  @media(max-width:420px){.footer-top{grid-template-columns:1fr}}
+  .f-logo{font-family:'Fredoka One',cursive;font-size:1.55rem;color:var(--yellow);margin-bottom:10px;display:block}
+  .f-tagline{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:16px}
+  .footer-col h4{font-family:'Fredoka One',cursive;font-size:.95rem;color:#fff;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-col ul{list-style:none;padding:0}
+  .footer-col ul li{margin-bottom:9px}
+  .footer-col ul li a{font-size:.83rem;color:rgba(255,255,255,.6);transition:color .2s;display:flex;align-items:center;gap:6px}
+  .footer-col ul li a:hover{color:#fff}
+  .footer-divider{height:1px;background:rgba(255,255,255,.1);margin-bottom:22px}
+  .footer-bottom{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  .f-copy{font-size:.78rem;color:rgba(255,255,255,.4)}
+  .f-legal{display:flex;flex-wrap:wrap;gap:14px}
+  .f-legal a{font-size:.78rem;color:rgba(255,255,255,.45);transition:color .2s}
+  .f-legal a:hover{color:rgba(255,255,255,.85)}
+  .bg-white{background:#fff}
+  .bg-cream{background:var(--cream)}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8056901674777830"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Gig N <span>Learn</span> 🐯</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="abc-game.html">ABC Game</a></li>
+    <li><a href="math-maze.html">Math Maze</a></li>
+    <li><a href="poems/index.html">Poems</a></li>
+    <li><a href="printables.html">Printables</a></li>
+    <li><a href="name-labels.html">Labels</a></li>
+    <li><a href="human-body-systems.html">Body Systems</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://www.youtube.com/@Gignlearnwithgigloo" target="_blank" class="nav-yt">▶ YouTube</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">🏠 Home</a>
+  <a href="abc-game.html" onclick="closeMenu()">🔤 ABC Game</a>
+  <a href="math-maze.html" onclick="closeMenu()">🔢 Math Maze</a>
+  <a href="poems/index.html" onclick="closeMenu()">🎵 Poems & Books</a>
+  <a href="printables.html" onclick="closeMenu()">🖨️ Printables</a>
+  <a href="name-labels.html" onclick="closeMenu()">🏷️ Name Labels</a>
+  <a href="human-body-systems.html" onclick="closeMenu()">🧠 Body Systems</a>
+  <div class="mm-divider"></div>
+  <a href="about.html" onclick="closeMenu()" class="mm-small">ℹ️ About Us</a>
+  <a href="contact.html" onclick="closeMenu()" class="mm-small">📧 Contact Us</a>
+  <a href="privacy.html" onclick="closeMenu()" class="mm-small">🔒 Privacy Policy</a>
+  <a href="terms.html" onclick="closeMenu()" class="mm-small">📜 Terms & Conditions</a>
+  <div class="mm-divider"></div>
+  <a href="https://www.youtube.com/@Gignlearnwithgigloo" target="_blank" class="mm-yt" onclick="closeMenu()">▶ YouTube Channel</a>
+</div>
+<section class="hero">
+  <div class="hero-inner">
+    <span class="gigloo-mascot">🐯</span>
+    <h1>Learn, Play & Grow<br>with Gigloo!</h1>
+    <p class="hero-sub">Free games, nursery rhymes, worksheets & stories — for kids aged 2–8 🌈</p>
+    <div class="hero-btns">
+      <a href="abc-game.html" class="hero-btn primary">🔤 Play ABC Game</a>
+      <a href="poems/index.html" class="hero-btn secondary">🎵 Poems & Books</a>
+      <a href="https://www.youtube.com/@Gignlearnwithgigloo" target="_blank" class="hero-btn yt">▶ YouTube</a>
+    </div>
+  </div>
+</section>
+<div class="stat-bar">
+  <div class="stat-item"><span class="stat-num">5+</span> Free Games</div>
+  <div class="stat-item"><span class="stat-num">15+</span> Poems & Books</div>
+  <div class="stat-item"><span class="stat-num">10+</span> Free PDFs</div>
+  <div class="stat-item"><span class="stat-num">100%</span> Child Safe</div>
+  <div class="stat-item"><span class="stat-num">0</span> Signup Needed</div>
+</div>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🎮 Interactive</span>
+      <h2 class="section-title">Play & Learn Games</h2>
+      <p class="section-sub">Fun browser games that teach letters, numbers and more — no download needed!</p>
+    </div>
+    <div class="games-grid">
+      <a href="abc-game.html" class="game-card" style="--bc:var(--orange)">
+        <span class="gc-icon">🔤</span>
+        <h3>ABC Tap & Play</h3>
+        <p>Tap letters, learn sounds & words. Earn stars in Learn or Quiz mode!</p>
+        <span class="game-badge">Ages 2–6</span>
+      </a>
+      <a href="math-maze.html" class="game-card" style="--bc:var(--blue)">
+        <span class="gc-icon">🔢</span>
+        <h3>Math Maze</h3>
+        <p>Solve number puzzles and navigate the fun maze!</p>
+        <span class="game-badge">Ages 4–8</span>
+      </a>
+      <a href="name-labels.html" class="game-card" style="--bc:var(--purple)">
+        <span class="gc-icon">🏷️</span>
+        <h3>Name Label Maker</h3>
+        <p>Create cute custom name labels for bags, books & bottles. Print ready!</p>
+        <span class="game-badge">Free Tool</span>
+      </a>
+      <a href="human-body-systems.html" class="game-card" style="--bc:var(--green)">
+        <span class="gc-icon">🧠</span>
+        <h3>Human Body Systems</h3>
+        <p>Flashcards, quiz & free coloring pages for organs and body systems.</p>
+        <span class="game-badge">Ages 5–10</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-cream">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🎵 Poems & Songs</span>
+      <h2 class="section-title">Poems, Songs & Worksheets</h2>
+      <p class="section-sub">Sing along, read aloud & download free PDFs — all original or classic fun!</p>
+    </div>
+    <div class="poems-grid">
+      <a href="poems/wiggle-wiggle-worm.html" class="poem-card">
+        <div class="poem-card-header" style="background:linear-gradient(180deg,#87CEEB,#6BCB77)">🐛</div>
+        <div class="poem-card-body">
+          <h4>Wiggle Wiggle Worm</h4>
+          <p>Fun dance poem with polka dots!</p>
+          <span class="poem-tag" style="background:#E8734A22;color:#E8734A">⭐ Original</span>
+        </div>
+      </a>
+      <a href="poems/magic-words.html" class="poem-card">
+        <div class="poem-card-header" style="background:linear-gradient(135deg,#FF6B35,#FFD93D)">✨</div>
+        <div class="poem-card-body">
+          <h4>Magic Words</h4>
+          <p>Please, Thank You & Sorry poem.</p>
+          <span class="poem-tag" style="background:#FF6B3522;color:var(--orange)">🎵 Poem</span>
+        </div>
+      </a>
+      <a href="poems/rainbow-snack-parade.html" class="poem-card">
+        <div class="poem-card-header" style="background:linear-gradient(135deg,#FF4757,#FFD93D,#6BCB77)">🌈</div>
+        <div class="poem-card-body">
+          <h4>Rainbow Snack Parade</h4>
+          <p>Colourful fruits & veggies parade!</p>
+          <span class="poem-tag" style="background:#C77DFF22;color:var(--purple)">🌈 Colours</span>
+        </div>
+      </a>
+      <a href="poems/one-red-apple.html" class="poem-card">
+        <div class="poem-card-header" style="background:linear-gradient(135deg,#FF4757,#FFD93D)">🍎</div>
+        <div class="poem-card-body">
+          <h4>One Red Apple</h4>
+          <p>Counting rhyme from 1 to 10.</p>
+          <span class="poem-tag" style="background:#FF475722;color:var(--red)">🔢 Counting</span>
+        </div>
+      </a>
+    </div>
+    <a href="poems/index.html" class="see-all-btn">📚 Browse All Poems, Books & Parent Guides →</a>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🖨️ Printables</span>
+      <h2 class="section-title">Download & Print — Totally Free!</h2>
+      <p class="section-sub">No signup needed. Click, print & learn today! 🎉</p>
+    </div>
+    <div class="print-grid">
+      <a href="poems/alphabet-number-tracing-book.html" class="print-card" style="--bc:var(--green)">
+        <span class="pi">✏️</span>
+        <h4>A–Z Tracing Book</h4>
+        <p>Trace letters & numbers 1–10</p>
+        <span class="dl-tag">Free PDF</span>
+      </a>
+      <a href="poems/vowels-worksheet.html" class="print-card" style="--bc:var(--blue)">
+        <span class="pi">🅐</span>
+        <h4>Vowels Worksheet</h4>
+        <p>Practice A E I O U</p>
+        <span class="dl-tag">Free PDF</span>
+      </a>
+      <a href="poems/kids-coloring-book.html" class="print-card" style="--bc:var(--purple)">
+        <span class="pi">🎨</span>
+        <h4>Kids Colouring Book</h4>
+        <p>Animals, shapes & more</p>
+        <span class="dl-tag">Free PDF</span>
+      </a>
+      <a href="poems/nursery-workbook.html" class="print-card" style="--bc:var(--orange)">
+        <span class="pi">📚</span>
+        <h4>Nursery Workbook</h4>
+        <p>Activities for little ones</p>
+        <span class="dl-tag">Free PDF</span>
+      </a>
+    </div>
+    <a href="printables.html" class="see-all-btn" style="background:var(--blue);margin-top:24px">🖨️ See All Printables →</a>
+  </div>
+</section>
+
+<section class="section bg-cream">
+  <div class="container">
+    <div class="about-strip">
+      <div>
+        <h2>🐯 About Gig N Learn</h2>
+        <p>We're a free, child-safe educational platform for kids aged 2–8. From original nursery rhymes to interactive games and parenting guides — everything is made with love and available at zero cost, no signup, no fuss.</p>
+        <a href="about.html" class="about-link">ℹ️ Read Our Full Story →</a>
+      </div>
+      <div class="as-right">
+        <div class="as-stat"><div class="asn">15+</div><div class="asl">Poems & Books</div></div>
+        <div class="as-stat"><div class="asn">10+</div><div class="asl">Free PDFs</div></div>
+        <div class="as-stat"><div class="asn">100%</div><div class="asl">Free Forever</div></div>
+        <div class="as-stat"><div class="asn">2–8</div><div class="asl">Ages</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="yt-section">
+      <h2>📺 Watch Gigloo on YouTube</h2>
+      <p>Sing-alongs, stories and learning videos for kids!</p>
+      <a href="https://www.youtube.com/@Gignlearnwithgigloo" target="_blank" class="yt-btn">▶ Visit YouTube Channel</a>
+      <div class="yt-chips">
+        <span class="yt-chip">Nursery Rhymes</span>
+        <span class="yt-chip">Stories</span>
+        <span class="yt-chip">Learning Fun</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <span class="f-logo">🐯 Gig N Learn</span>
+        <p class="f-tagline">Free educational resources for kids aged 2–8. Games, poems, worksheets and more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="abc-game.html">ABC Game</a></li>
+          <li><a href="math-maze.html">Math Maze</a></li>
+          <li><a href="poems/index.html">Poems</a></li>
+          <li><a href="printables.html">Printables</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p class="f-copy">© 2026 Gig N Learn · gignlearn.fun</p>
+      <div class="f-legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+</script>
+</body>
+</html>
