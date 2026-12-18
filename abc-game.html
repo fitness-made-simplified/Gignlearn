@@ -1,1 +1,237 @@
-CORRECT_CONTENT_WILL_BE_ADDED
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABC Tap & Play – Learn Alphabets with Gigloo! 🐯</title>
+<meta name="description" content="Free ABC game for kids. Tap letters, learn sounds and words, earn stars. Learn Mode and Quiz Mode. Ages 2–6. No signup!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#FF6B35;--yellow:#FFD93D;--green:#6BCB77;--blue:#4D96FF;--purple:#C77DFF;--red:#FF4757;--cream:#FFF9F0;--dark:#2D2D2D;--mid:#555;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  nav{background:#fff;box-shadow:0 3px 16px rgba(0,0,0,.1);padding:0 16px;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+  .nav-logo{font-family:'Fredoka One',cursive;font-size:1.35rem;color:var(--orange)}
+  .nav-logo span{color:var(--blue)}
+  .nav-links{display:flex;gap:6px;list-style:none;align-items:center}
+  .nav-links a{font-weight:700;font-size:.8rem;padding:6px 10px;border-radius:20px}
+  .nav-links a:hover{background:var(--yellow)}
+  .nav-yt{background:var(--red);color:#fff !important;border-radius:20px;padding:6px 12px}
+  @media(max-width:720px){.nav-links{display:none}}
+  .hero{background:linear-gradient(135deg,#FF6B35,#FFD93D);padding:36px 16px;text-align:center;color:#fff}
+  .hero h1{font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:6px}
+  .hero p{font-weight:700;opacity:.92}
+  .stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:20px 0;padding:0 16px}
+  .stat{background:#fff;border-radius:16px;padding:12px 18px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.08);min-width:100px}
+  .stat .num{font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--orange)}
+  .stat .label{font-size:.75rem;font-weight:700;color:var(--mid)}
+  .modes{display:flex;justify-content:center;gap:12px;margin:16px 0}
+  .mode-btn{font-family:'Fredoka One',cursive;font-size:1rem;padding:10px 22px;border:none;border-radius:30px;cursor:pointer;background:#eee;color:var(--dark);transition:.2s}
+  .mode-btn.active{background:var(--blue);color:#fff}
+  .display{background:#fff;border-radius:24px;padding:28px 20px;margin:16px auto;max-width:480px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.08);min-height:160px}
+  .big-letter{font-family:'Fredoka One',cursive;font-size:5rem;color:var(--orange);line-height:1}
+  .word-info{margin-top:12px;font-size:1.1rem;font-weight:700}
+  .word-info .emoji{font-size:2.2rem;display:block;margin-bottom:4px}
+  .feedback{margin-top:10px;font-weight:800;min-height:28px}
+  .feedback.correct{color:var(--green)}
+  .feedback.wrong{color:var(--red)}
+  .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px;max-width:520px;margin:20px auto;padding:0 12px}
+  .letter-btn{background:#fff;border:3px solid #eee;border-radius:14px;font-family:'Fredoka One',cursive;font-size:1.4rem;padding:10px 4px;cursor:pointer;transition:.15s;color:var(--dark)}
+  .letter-btn:hover{border-color:var(--yellow);transform:translateY(-2px)}
+  .letter-btn.learned{background:var(--green);color:#fff;border-color:var(--green)}
+  .letter-btn.wrong{background:#ffe0e0;border-color:var(--red)}
+  .controls{text-align:center;margin:24px 0}
+  .reset-btn{background:var(--mid);color:#fff;border:none;padding:10px 20px;border-radius:20px;font-weight:700;cursor:pointer}
+  footer{background:var(--dark);color:rgba(255,255,255,.6);padding:24px;text-align:center;margin-top:40px;font-size:.85rem}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8056901674777830" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Gig N <span>Learn</span> 🐯</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="abc-game.html" style="background:var(--yellow)">ABC Game</a></li>
+    <li><a href="math-maze.html">Math Maze</a></li>
+    <li><a href="poems/index.html">Poems</a></li>
+    <li><a href="printables.html">Printables</a></li>
+    <li><a href="https://www.youtube.com/@Gignlearnwithgigloo" target="_blank" class="nav-yt">▶ YouTube</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>🔤 ABC Tap & Play</h1>
+  <p>Tap every letter, learn its sound & word, and earn stars! Can you learn all 26? 🌟</p>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="num" id="score">0</div><div class="label">⭐ Score</div></div>
+  <div class="stat"><div class="num" id="learned">0 / 26</div><div class="label">🔤 Learned</div></div>
+  <div class="stat"><div class="num" id="best">0</div><div class="label">🏆 Best</div></div>
+</div>
+
+<div class="modes">
+  <button class="mode-btn active" id="learnMode" onclick="setMode('learn')">📖 Learn Mode</button>
+  <button class="mode-btn" id="quizMode" onclick="setMode('quiz')">🎯 Quiz Mode</button>
+</div>
+
+<div class="display" id="display">
+  <div class="big-letter">🐯</div>
+  <div class="word-info">Tap a letter below!</div>
+</div>
+
+<div class="letters" id="letters"></div>
+
+<div class="controls">
+  <button class="reset-btn" onclick="resetProgress()">🔄 Reset Progress</button>
+</div>
+
+<footer>
+  <p>🐯 Gig N Learn · Free for kids aged 2–8</p>
+  <p style="margin-top:6px"><a href="index.html" style="color:rgba(255,255,255,.7)">Home</a> · <a href="poems/index.html" style="color:rgba(255,255,255,.7)">Poems</a> · <a href="privacy.html" style="color:rgba(255,255,255,.7)">Privacy</a></p>
+</footer>
+
+<script>
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const data = {
+  A: {word:'Apple', emoji:'🍎', sound:'A as in Apple'},
+  B: {word:'Ball', emoji:'⚽', sound:'B as in Ball'},
+  C: {word:'Cat', emoji:'🐱', sound:'C as in Cat'},
+  D: {word:'Dog', emoji:'🐶', sound:'D as in Dog'},
+  E: {word:'Elephant', emoji:'🐘', sound:'E as in Elephant'},
+  F: {word:'Fish', emoji:'🐟', sound:'F as in Fish'},
+  G: {word:'Giraffe', emoji:'🦒', sound:'G as in Giraffe'},
+  H: {word:'House', emoji:'🏠', sound:'H as in House'},
+  I: {word:'Ice cream', emoji:'🍦', sound:'I as in Ice cream'},
+  J: {word:'Juice', emoji:'🧃', sound:'J as in Juice'},
+  K: {word:'Kite', emoji:'🪁', sound:'K as in Kite'},
+  L: {word:'Lion', emoji:'🦁', sound:'L as in Lion'},
+  M: {word:'Moon', emoji:'🌙', sound:'M as in Moon'},
+  N: {word:'Nest', emoji:'🪹', sound:'N as in Nest'},
+  O: {word:'Orange', emoji:'🍊', sound:'O as in Orange'},
+  P: {word:'Panda', emoji:'🐼', sound:'P as in Panda'},
+  Q: {word:'Queen', emoji:'👑', sound:'Q as in Queen'},
+  R: {word:'Rainbow', emoji:'🌈', sound:'R as in Rainbow'},
+  S: {word:'Sun', emoji:'☀️', sound:'S as in Sun'},
+  T: {word:'Tiger', emoji:'🐯', sound:'T as in Tiger'},
+  U: {word:'Umbrella', emoji:'☂️', sound:'U as in Umbrella'},
+  V: {word:'Violin', emoji:'🎻', sound:'V as in Violin'},
+  W: {word:'Whale', emoji:'🐋', sound:'W as in Whale'},
+  X: {word:'Xylophone', emoji:'🎵', sound:'X as in Xylophone'},
+  Y: {word:'Yacht', emoji:'⛵', sound:'Y as in Yacht'},
+  Z: {word:'Zebra', emoji:'🦓', sound:'Z as in Zebra'}
+};
+
+let mode = 'learn';
+let learned = new Set(JSON.parse(localStorage.getItem('abcLearned') || '[]'));
+let score = parseInt(localStorage.getItem('abcScore') || '0');
+let best = parseInt(localStorage.getItem('abcBest') || '0');
+let quizTarget = null;
+
+function init() {
+  renderLetters();
+  updateStats();
+  if (mode === 'quiz') startQuiz();
+}
+
+function renderLetters() {
+  const container = document.getElementById('letters');
+  container.innerHTML = '';
+  letters.forEach(l => {
+    const btn = document.createElement('button');
+    btn.className = 'letter-btn' + (learned.has(l) ? ' learned' : '');
+    btn.textContent = l;
+    btn.onclick = () => onLetter(l, btn);
+    container.appendChild(btn);
+  });
+}
+
+function onLetter(l, btn) {
+  if (mode === 'learn') {
+    showLearn(l);
+    if (!learned.has(l)) {
+      learned.add(l);
+      score += 10;
+      localStorage.setItem('abcLearned', JSON.stringify([...learned]));
+      localStorage.setItem('abcScore', score);
+      updateStats();
+      renderLetters();
+    }
+  } else {
+    if (l === quizTarget) {
+      showFeedback(true, l);
+      score += 10;
+      if (!learned.has(l)) learned.add(l);
+      localStorage.setItem('abcLearned', JSON.stringify([...learned]));
+      localStorage.setItem('abcScore', score);
+      updateStats();
+      setTimeout(startQuiz, 800);
+    } else {
+      showFeedback(false, l);
+      btn.classList.add('wrong');
+      setTimeout(() => btn.classList.remove('wrong'), 500);
+    }
+  }
+}
+
+function showLearn(l) {
+  const d = data[l];
+  document.getElementById('display').innerHTML = `
+    <div class="big-letter">${l}</div>
+    <div class="word-info"><span class="emoji">${d.emoji}</span>${d.word}<br><small style="font-weight:600;color:#777">${d.sound}</small></div>
+  `;
+}
+
+function startQuiz() {
+  const remaining = letters.filter(l => !learned.has(l));
+  const pool = remaining.length ? remaining : letters;
+  quizTarget = pool[Math.floor(Math.random() * pool.length)];
+  const d = data[quizTarget];
+  document.getElementById('display').innerHTML = `
+    <div class="big-letter">${d.emoji}</div>
+    <div class="word-info">What letter starts<br><strong>${d.word}</strong>?</div>
+    <div class="feedback" id="feedback"></div>
+  `;
+}
+
+function showFeedback(ok, l) {
+  const fb = document.getElementById('feedback') || document.createElement('div');
+  fb.id = 'feedback';
+  fb.className = 'feedback ' + (ok ? 'correct' : 'wrong');
+  fb.textContent = ok ? '⭐ Correct!' : 'Try again!';
+  if (!document.getElementById('feedback')) document.getElementById('display').appendChild(fb);
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('learnMode').classList.toggle('active', m === 'learn');
+  document.getElementById('quizMode').classList.toggle('active', m === 'quiz');
+  if (m === 'quiz') startQuiz();
+  else document.getElementById('display').innerHTML = '<div class="big-letter">🐯</div><div class="word-info">Tap a letter to learn!</div>';
+}
+
+function updateStats() {
+  document.getElementById('score').textContent = score;
+  document.getElementById('learned').textContent = learned.size + ' / 26';
+  if (score > best) { best = score; localStorage.setItem('abcBest', best); }
+  document.getElementById('best').textContent = best;
+}
+
+function resetProgress() {
+  if (confirm('Reset all progress?')) {
+    learned.clear(); score = 0;
+    localStorage.removeItem('abcLearned');
+    localStorage.removeItem('abcScore');
+    updateStats();
+    renderLetters();
+    setMode('learn');
+  }
+}
+
+init();
+</script>
+</body>
+</html>
