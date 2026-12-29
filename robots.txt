@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.gignlearn.fun/sitemap.xml
+Sitemap: https://fitness-made-simplified.github.io/Gignlearn/sitemap.xml

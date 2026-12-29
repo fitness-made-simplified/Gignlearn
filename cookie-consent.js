@@ -2,7 +2,7 @@
  * GigNLearn Cookie Consent Banner
  * Add this ONE script tag to every page before </body>:
  * 
- * ROOT pages:    <script src="/cookie-consent.js"></script>
+ * ROOT pages:    <script src="cookie-consent.js"></script>
  * poems/ pages:  <script src="../cookie-consent.js"></script>
  */
 
@@ -88,7 +88,7 @@
 
   // Detect privacy page path (works from root or poems/ folder)
   const isPoems = window.location.pathname.includes('/poems/');
-  const privacyPath = isPoems ? '../privacy.html' : '/privacy.html';
+  const privacyPath = isPoems ? '../privacy.html' : '/Gignlearn/privacy.html';
 
   // Build banner HTML
   const banner = document.createElement('div');
